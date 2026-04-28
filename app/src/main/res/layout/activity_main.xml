@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1117"
+    tools:context=".MainActivity">
+
+    <!-- TITULO -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TRES EN RAYA"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="#58A6FF"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="28dp"/>
+
+    <!-- STATUS -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Turno: X"
+        android:textSize="18sp"
+        android:textColor="#C9D1D9"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="10dp"/>
+
+    <!-- SCORE -->
+    <LinearLayout
+        android:id="@+id/scoreLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/tvStatus"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp">
+
+        <TextView
+            android:id="@+id/tvScoreX"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="X: 0"
+            android:textColor="#58A6FF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginEnd="24dp"/>
+
+        <TextView
+            android:id="@+id/tvScoreO"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="O: 0"
+            android:textColor="#F778BA"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- MODE -->
+    <RadioGroup
+        android:id="@+id/modeGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/scoreLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="10dp">
+
+        <RadioButton
+            android:id="@+id/modePvP"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1 vs 1"
+            android:textColor="#C9D1D9"
+            android:checked="true"
+            android:buttonTint="#58A6FF"/>
+
+        <RadioButton
+            android:id="@+id/modeAI"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VS IA"
+            android:textColor="#C9D1D9"
+            android:buttonTint="#58A6FF"/>
+    </RadioGroup>
+
+    <!-- TABLERO -->
+    <GridLayout
+        android:id="@+id/board"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:columnCount="3"
+        android:rowCount="3"
+        android:background="#0B0F14"
+        android:padding="6dp"
+        android:elevation="10dp"
+        app:layout_constraintTop_toBottomOf="@id/modeGroup"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp">
+
+        <!-- STYLE BASE PARA TODAS LAS CASILLAS -->
+        <!-- CASILLA 0 -->
+        <ImageView
+            android:id="@+id/box0"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="0"
+            android:layout_column="0"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box0"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+        <ImageView
+            android:id="@+id/box1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="0"
+            android:layout_column="1"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box1"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+        <ImageView
+            android:id="@+id/box2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="0"
+            android:layout_column="2"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box2"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+        <ImageView
+            android:id="@+id/box3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="1"
+            android:layout_column="0"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box3"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+        <ImageView
+            android:id="@+id/box4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="1"
+            android:layout_column="1"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box4"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+        <ImageView
+            android:id="@+id/box5"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="1"
+            android:layout_column="2"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box5"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+        <ImageView
+            android:id="@+id/box6"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="2"
+            android:layout_column="0"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box6"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+        <ImageView
+            android:id="@+id/box7"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="2"
+            android:layout_column="1"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box7"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+        <ImageView
+            android:id="@+id/box8"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="2"
+            android:layout_column="2"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
+            android:contentDescription="box8"
+            android:background="#111827"
+            android:layout_margin="3dp"
+            android:foreground="?android:attr/selectableItemBackground" />
+
+    </GridLayout>
+
+    <!-- RESET -->
+    <Button
+        android:id="@+id/btnReset"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:backgroundTint="#238636"
+        android:text="REINICIAR"
+        android:textColor="#FFFFFF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/board" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
